@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseRadar $PULSAR — early-detection scanner for Solana launchpads</title>
+<meta name="description" content="PulseRadar scores every new Solana launchpad token 0–100 in real time and shows exactly why it passed or was blocked.">
+<style>
+:root{--bg:#050a12;--panel:#0a1420;--line:#16324a;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#fb7185;--text:#e6f2f8;--muted:#8fb3c7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 520px at 50% -120px,#0b2a44 0,var(--bg) 60%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.4px;font-size:20px}
+.logo .dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--cyan);position:relative;box-shadow:0 0 18px #22d3ee66 inset}
+.logo .dot::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.logo span{color:var(--cyan)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.hero{text-align:center;padding:54px 0 34px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--green);font-size:13px;background:#06251b}
+h1{font-size:clamp(38px,6.5vw,64px);line-height:1.08;margin:20px 0 14px}
+h1 .hl{color:var(--cyan);text-shadow:0 0 26px #22d3ee55}
+.sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);max-width:720px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:38px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center}
+.stat b{display:block;font-size:30px;color:#fff}
+.stat small{color:var(--muted);font-size:13px}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+h2{font-size:30px;margin:56px 0 8px}
+.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p{color:var(--muted);font-size:15px}
+.bar{margin:14px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar .row b{color:var(--cyan)}
+.track{height:9px;background:#0e2233;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0ea5b7,var(--cyan))}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill.ok{background:#06251b;color:var(--green)}
+.pill.block{background:#2b0f16;color:var(--red)}
+.pill.cto{background:#2b2106;color:var(--amber)}
+.quote{border-left:3px solid var(--cyan);padding:6px 0 6px 18px;margin:24px 0;color:#cfe8f2;font-size:17px}
+ul{margin:14px 0 0 20px;color:var(--muted)}
+li{margin:7px 0}
+li b{color:var(--text)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:640px){nav a{margin-left:10px}.hero{padding-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo"><div class="dot"></div>Pulse<span>Radar</span></div>
+  <div><a href="#score">Scoring</a><a href="#book">Simulation book</a><a href="#roadmap">Roadmap</a></div>
+</nav>
+
+<section class="hero">
+  <span class="badge">● LIVE since 14 Dec 2026 · pump.fun + Raydium LaunchLab</span>
+  <h1>Every new token.<br>Scored <span class="hl">before</span> it moves.</h1>
+  <p class="sub">PulseRadar watches Solana launchpads directly from on-chain program logs and scores each token 0–100 on every trade — then shows exactly why it passed, or exactly why it was blocked.</p>
+  <div class="stats">
+    <div class="stat"><b>13,200+</b><small>tokens scanned</small></div>
+    <div class="stat"><b>91</b><small>high-score alerts</small></div>
+    <div class="stat"><b>836</b><small>tokens on watch</small></div>
+    <div class="stat"><b>0.03ms</b><small>scoring latency (p95)</small></div>
+    <div class="stat"><b>50</b><small>simulated trades closed</small></div>
+  </div>
+  <p class="note">Snapshot 15 Dec 2026, day two of a public two-week measurement run. Numbers update as the scanner runs — including the ugly ones.</p>
+</section>
+
+<h2 id="score">A score you can argue with</h2>
+<p class="lead">No black box, no “AI says buy”. Five signals, fixed weights, and a hard-filter layer that can veto any score. If a token is blocked, the dashboard prints the reason in plain language.</p>
+<div class="grid">
+  <div class="card">
+    <h3>The five signals</h3>
+    <div class="bar"><div class="row"><span>Bonding-curve velocity</span><b>30</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="row"><span>Unique buyers</span><b>25</b></div><div class="track"><div class="fill" style="width:83%"></div></div></div>
+    <div class="bar"><div class="row"><span>Smart-money flow</span><b>20</b></div><div class="track"><div class="fill" style="width:67%"></div></div></div>
+    <div class="bar"><div class="row"><span>Creator behaviour</span><b>15</b></div><div class="track"><div class="fill" style="width:50%"></div></div></div>
+    <div class="bar"><div class="row"><span>Socials</span><b>10</b></div><div class="track"><div class="fill" style="width:33%"></div></div></div>
+  </div>
+  <div class="card">
+    <h3>Hard filters beat high scores</h3>
+    <p>Bundle launches, rug-style dev sells, dangerous RugCheck reports, collapsing net-buyer ratios and late-curve entries are blocked no matter how pretty the score looks.</p>
+    <p style="margin-top:12px">Real example from the live feed:</p>
+    <p style="margin-top:8px"><span class="pill block">BLOCKED</span> <b style="color:#fff">75.0 pts</b> — net-buyer ratio 0.25 &lt; 0.35. High score, weak crowd. No trade.</p>
+  </div>
+  <div class="card">
+    <h3>CTO is a signal, not a funeral</h3>
+    <p>When a dev sells everything, most scanners write the token off. PulseRadar checks what happens next: if the community keeps buying, the token is labelled <span class="pill cto">CTO</span> and scored on its own track — the dev can no longer dump on anyone.</p>
+    <p style="margin-top:12px">Dev buys back in? That gets its own label too. Behaviour, not vibes.</p>
+  </div>
+</div>
+
+<h2 id="book">We publish our losses</h2>
+<p class="lead">PulseRadar measures itself with a realistic simulation book — the part most signal tools quietly skip.</p>
+<div class="quote">Fills use real curve reserves after measured pipeline delay. Curve fees are charged on every trade. Entries that slip more than 5% are recorded as failed fills — and the fee is still paid.</div>
+<table>
+  <tr><th>Book</th><th>Start</th><th>Equity (15 Dec)</th><th>Closed</th><th>Failed fills</th></tr>
+  <tr><td>pump.fun</td><td>1.000 SOL</td><td>0.906 SOL</td><td>50</td><td>14</td></tr>
+  <tr><td>Raydium LaunchLab</td><td>1.000 SOL</td><td>1.000 SOL</td><td>0</td><td>0</td></tr>
+</table>
+<p class="note" style="text-align:left">Day two, down 9.4% on the pump.fun book. That is the point of measuring in public for two weeks before claiming anything: thresholds get tuned on evidence, not on screenshots of winners. Simulation only — no real funds, no promises of profit.</p>
+
+<h2>Built lean, runs free</h2>
+<div class="grid">
+  <div class="card"><h3>On-chain logs, no polling</h3><p>Trade events are decoded straight from program logs over websocket and scored incrementally on each trade. Enrichment (RugCheck, metadata) runs off the hot path.</p></div>
+  <div class="card"><h3>Every token recorded</h3><p>All launches are logged, not just the alerts — so performance stats can't hide survivorship bias.</p></div>
+  <div class="card"><h3>Two launchpads, two books</h3><p>pump.fun and Raydium LaunchLab (StonkFun, LetsBonk, Bags) run separate simulation books so results stay comparable.</p></div>
+</div>
+
+<h2 id="roadmap">Roadmap</h2>
+<ul>
+  <li><b>Public alert feed + API</b> for agents and bots — machine-readable scores with block reasons.</li>
+  <li><b>More launchpads</b>, including curated launches with scheduled start times.</li>
+  <li><b>Holder tier</b>: advanced filters, CTO watchlist, smart-money labels.</li>
+  <li><b>Weekly public reports</b> of both simulation books, wins and losses.</li>
+</ul>
+
+<footer>
+  <div>PulseRadar $PULSAR · built by <a href="https://x.com/vinhh415609">@vinhh415609</a> · <a href="https://github.com/Gonproshot">github.com/Gonproshot</a></div>
+  <div>Research tool. Not financial advice.</div>
+</footer>
+</div>
+</body>
+</html>
